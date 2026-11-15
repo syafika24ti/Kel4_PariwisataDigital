@@ -6,9 +6,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.kel4_pariwisatadigital.activity.DetailActivity
+import com.example.kel4_pariwisatadigital.adapter.SearchDestinationAdapter
 import com.example.kel4_pariwisatadigital.databinding.FragmentSearchBinding
 import com.example.kel4_pariwisatadigital.model.DestinationModel
 import com.google.android.material.chip.Chip
@@ -205,59 +207,83 @@ class SearchFragment : Fragment() {
             )
         )
 
-        // Setup Adapter untuk ListView di SearchFragment
-        displayedDestinations.addAll(allDestinations)
-        listAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_list_item_1,
-            displayedDestinations.map { "${it.name} - ${it.location} (${it.price})" }.toMutableList()
-        )
-        binding.lvDestinations.adapter = listAdapter
+        // Menyiapkan daftar destinasi yang ditampilkan
+        var selectedCategory = "Semua"
+        var searchKeyword = ""
 
-        // Klik item ListView menuju DetailActivity
-        binding.lvDestinations.setOnItemClickListener { _, _, position, _ ->
-            val selected = displayedDestinations[position]
+        val destinationAdapter = SearchDestinationAdapter { selected ->
+
+            // Mengirim data destinasi yang dipilih ke DetailActivity
             val intent = Intent(requireContext(), DetailActivity::class.java).apply {
                 putExtra("EXTRA_NAME", selected.name)
                 putExtra("EXTRA_LOCATION", selected.location)
                 putExtra("EXTRA_RATING", selected.rating)
                 putExtra("EXTRA_PRICE", selected.price)
                 putExtra("EXTRA_IMAGE", selected.imageUrl)
+                putExtra("EXTRA_DESCRIPTION", selected.description)
+                putExtra("EXTRA_CATEGORY", selected.category)
+                putExtra("EXTRA_TEMPERATURE", selected.temperature)
             }
+
             startActivity(intent)
         }
 
-        // 2. Listener ChipGroup Filter
+        // Mengatur RecyclerView
+        binding.rvDestinations.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = destinationAdapter
+            setHasFixedSize(true)
+        }
+
+        // Fungsi untuk melakukan pencarian dan filter
+        fun updateDestinations() {
+
+            val filteredList = allDestinations.filter { destination ->
+
+                val matchesCategory =
+                    selectedCategory == "Semua" ||
+                            destination.category.equals(selectedCategory, ignoreCase = true)
+
+                val matchesSearch =
+                    destination.name.contains(searchKeyword, ignoreCase = true) ||
+                            destination.location.contains(searchKeyword, ignoreCase = true) ||
+                            destination.category.contains(searchKeyword, ignoreCase = true)
+
+                matchesCategory && matchesSearch
+            }
+
+            destinationAdapter.submitList(filteredList)
+
+            binding.tvResultCount.text =
+                "${filteredList.size} destinasi ditemukan"
+
+            binding.tvResultCount.visibility =
+                if (filteredList.isEmpty()) View.GONE else View.VISIBLE
+        }
+
+        // Menampilkan semua destinasi saat halaman pertama dibuka
+        updateDestinations()
+
+        // Listener pencarian
+        binding.etSearchDestination.doAfterTextChanged { editable ->
+
+            searchKeyword = editable?.toString()?.trim() ?: ""
+            updateDestinations()
+        }
+
+        // Listener filter kategori
         binding.chipGroupFilter.setOnCheckedStateChangeListener { group, checkedIds ->
+
             val selectedChipId = checkedIds.firstOrNull()
 
             if (selectedChipId != null) {
-                val chip = group.findViewById<Chip>(selectedChipId)
-                val selectedCategory = chip.text.toString()
 
-                Toast.makeText(requireContext(), "Filter: $selectedCategory", Toast.LENGTH_SHORT).show()
-                filterDestinations(selectedCategory)
+                val chip = group.findViewById<Chip>(selectedChipId)
+
+                selectedCategory = chip.text.toString()
+
+                updateDestinations()
             }
         }
-    }
-
-    private fun filterDestinations(category: String) {
-        displayedDestinations.clear()
-
-        if (category == "Semua") {
-            displayedDestinations.addAll(allDestinations)
-        } else {
-            val filteredList = allDestinations.filter { it.category == category }
-            displayedDestinations.addAll(filteredList)
-        }
-
-        listAdapter.clear()
-        listAdapter.addAll(displayedDestinations.map { "${it.name} - ${it.location} (${it.price})" })
-        listAdapter.notifyDataSetChanged()
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }
