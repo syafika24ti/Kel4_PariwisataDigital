@@ -24,11 +24,9 @@ class SplashScreenActivity : AppCompatActivity() {
 
             val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
             val isFirstTime = sharedPref.getBoolean("isFirstTime", true)
-            val isLogin = sharedPref.getBoolean("isLogin", false)
-
+            val isLogin = sharedPref.getBoolean("is_logged_in", false)
             val targetActivity = when {
                 isFirstTime -> OnboardingActivity::class.java
-                // PERBAIKAN DI SINI: Ubah MainActivity menjadi BaseActivity
                 isLogin -> BaseActivity::class.java
                 else -> LoginActivity::class.java
             }

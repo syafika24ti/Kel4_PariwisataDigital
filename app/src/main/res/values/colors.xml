@@ -2,19 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="travel_primary">#266B6C</color>
-    <color name="travel_primary_dark">#1A4A4B</color>
-    <color name="travel_accent">#389394</color>
-    <color name="bg_light">#F5F7F8</color>
-    <color name="text_dark">#1E2022</color>
-    <color name="text_gray">#78828A</color>
-    <color name="forest_green">#2E5A44</color>
-    <color name="sunshine_yellow">#F4D068</color>
-    <color name="warm_cream">#FDFBF7</color>
-    <color name="sage_mist">#E8EFEA</color>
-    <color name="deep_charcoal">#2D3142</color>
-    <color name="gray">#8D99AE</color>
-    <!-- Warna khusus DotsIndicator (Modul 9) -->
-    <color name="abu_gelap">#424242</color>
-    <color name="dot_selected">#2E5C31</color>
+
+    <!-- Color Palette TravelGO! -->
+    <color name="forest_green">#2B533A</color>
+    <color name="forest_green_light">#E8EFE9</color>
+    <color name="sage_mist">#DCE6DE</color>
+    <color name="warm_cream">#F8F7F2</color>
+    <color name="bg_cream">#F8F7F2</color>
+    <color name="sunshine_yellow">#FFC107</color>
+    <color name="deep_charcoal">#1F2421</color>
+    <color name="gray">#757575</color>
+    <color name="text_inactive">#757575</color>
 </resources>
