@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import com.example.kel4_pariwisatadigital.databinding.ActivityBaseBinding
 import com.example.kel4_pariwisatadigital.fragment.MyPackFragment
 import com.example.kel4_pariwisatadigital.fragment.SearchFragment
+import com.example.kel4_pariwisatadigital.fragment.FavoriteFragment
 
 class BaseActivity : AppCompatActivity() {
 

@@ -145,7 +145,7 @@
                 app:layout_columnWeight="1"
                 android:text="Favorite"
                 android:textColor="@color/forest_green"
-                app:icon="@drawable/ic_favorite"
+                app:icon="@drawable/ic_favorite_filled"
                 app:iconGravity="top"
                 app:iconTint="@color/forest_green" />
 

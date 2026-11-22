@@ -24,11 +24,23 @@
         android:textColor="@color/deep_charcoal"
         android:textSize="14sp" />
 
-    <ListView
-        android:id="@+id/lvFavorites"
+    <TextView
+        android:id="@+id/tvEmptyFavorite"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="0dp" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="Belum ada destinasi favorit."
+        android:textColor="@color/deep_charcoal"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvFavorites"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
 
 </LinearLayout>
