@@ -13,11 +13,14 @@ import com.example.kel4_pariwisatadigital.databinding.FragmentAccountBinding
 class AccountFragment : Fragment() {
 
     private var _binding: FragmentAccountBinding? = null
-    private var _bindingInstance: FragmentAccountBinding? = null
-    private val binding get() = _bindingInstance!!
+    private val binding get() = _binding!!
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        _bindingInstance = FragmentAccountBinding.inflate(inflater, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentAccountBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -25,7 +28,11 @@ class AccountFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         // 1. Membaca SharedPreferences
-        val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val sharedPref = requireContext().getSharedPreferences(
+            "user_pref",
+            Context.MODE_PRIVATE
+        )
+
         val username = sharedPref.getString("username", "Traveler")
         val email = sharedPref.getString("email", "email@domain.com")
         val isNotifEnabled = sharedPref.getBoolean("notif_enabled", true)
@@ -37,44 +44,54 @@ class AccountFragment : Fragment() {
 
         // 3. Menyimpan preferensi Notifikasi
         binding.switchNotification.setOnCheckedChangeListener { _, isChecked ->
-            sharedPref.edit().putBoolean("notif_enabled", isChecked).apply()
+            sharedPref.edit()
+                .putBoolean("notif_enabled", isChecked)
+                .apply()
+
             val status = if (isChecked) "diaktifkan" else "dimatikan"
-            Toast.makeText(requireContext(), "Notifikasi $status", Toast.LENGTH_SHORT).show()
+
+            Toast.makeText(
+                requireContext(),
+                "Notifikasi $status",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
-        // 4. FITUR LOGOUT (Pastikan tombol di XML bernama android:id="@+id/btnLogout")
+        // 4. Fitur Logout
         binding.btnLogout.setOnClickListener {
-            // Tampilkan AlertDialog konfirmasi
-            val builder = AlertDialog.Builder(requireContext())
-            builder.setTitle("Logout")
-            builder.setMessage("Apakah Anda yakin ingin keluar dari aplikasi?")
+            android.util.Log.d("LOGOUT_DEBUG", "Membuat dialog logout")
 
-            builder.setPositiveButton("Ya") { dialog, _ ->
-                // Hapus data login
-                sharedPref.edit().clear().apply()
+            AlertDialog.Builder(requireActivity())
+                .setTitle("Logout")
+                .setMessage("Apakah Anda yakin ingin keluar dari aplikasi?")
+                .setPositiveButton("Ya") { dialog, _ ->
+                    sharedPref.edit().clear().apply()
 
-                // Hapus juga status tutorial agar bisa muncul lagi jika login ulang (opsional)
-                val tutorialPref = requireContext().getSharedPreferences("tutorial_pref", Context.MODE_PRIVATE)
-                tutorialPref.edit().clear().apply()
+                    val tutorialPref = requireActivity()
+                        .getSharedPreferences("tutorial_pref", Context.MODE_PRIVATE)
 
-                dialog.dismiss()
+                    tutorialPref.edit().clear().apply()
 
-                // Pindah ke LoginActivity dan bersihkan back stack
-                val intent = Intent(requireContext(), LoginActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
-            }
+                    dialog.dismiss()
 
-            builder.setNegativeButton("Batal") { dialog, _ ->
-                dialog.dismiss()
-            }
+                    val intent = Intent(requireActivity(), LoginActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                            Intent.FLAG_ACTIVITY_CLEAR_TASK
 
-            builder.show()
+                    startActivity(intent)
+                }
+                .setNegativeButton("Batal") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .show()
+
+            android.util.Log.d("LOGOUT_DEBUG", "Dialog logout dipanggil")
+
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _bindingInstance = null
+        _binding = null
     }
 }

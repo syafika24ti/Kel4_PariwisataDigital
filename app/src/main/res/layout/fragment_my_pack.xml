@@ -1,56 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/warm_cream"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:fillViewport="true">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="My Pack"
-        android:textColor="@color/forest_green"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <!-- DAFTAR 1: Menggunakan ArrayAdapter -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Checklist Perlengkapan (ArrayAdapter)"
-        android:textColor="@color/deep_charcoal"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="My Pack"
+            android:textColor="@color/forest_green"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-    <ListView
-        android:id="@+id/lvChecklist"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp"
-        android:divider="@color/gray"
-        android:dividerHeight="1dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tambah Rencana Perjalanan"
+            android:textColor="@color/forest_green"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-    <!-- DAFTAR 2: Menggunakan SimpleAdapter -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Rencana Perjalanan (SimpleAdapter)"
-        android:textColor="@color/deep_charcoal"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        <EditText
+            android:id="@+id/etTravelTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Judul perjalanan"
+            android:inputType="textCapSentences"
+            android:singleLine="true" />
 
-    <ListView
-        android:id="@+id/lvTravelInfo"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:divider="@color/gray"
-        android:dividerHeight="1dp" />
+        <EditText
+            android:id="@+id/etDestination"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Destinasi"
+            android:inputType="textCapSentences"
+            android:singleLine="true" />
 
-</LinearLayout>
+        <EditText
+            android:id="@+id/etStartDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tanggal mulai (YYYY-MM-DD)"
+            android:inputType="date"
+            android:singleLine="true" />
+
+        <EditText
+            android:id="@+id/etEndDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tanggal selesai (YYYY-MM-DD)"
+            android:inputType="date"
+            android:singleLine="true" />
+
+        <EditText
+            android:id="@+id/etTravelNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Catatan perjalanan (opsional)"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="2"
+            android:gravity="top" />
+
+        <Button
+            android:id="@+id/btnSaveTravelPlan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Simpan Rencana"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Checklist Perlengkapan"
+            android:textColor="@color/deep_charcoal"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSelectedPlan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Simpan atau pilih rencana perjalanan terlebih dahulu"
+            android:textColor="@color/forest_green"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etNewChecklistItem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Nama perlengkapan"
+                android:inputType="textCapSentences"
+                android:singleLine="true" />
+
+            <Button
+                android:id="@+id/btnAddChecklistItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tambah"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/checklistContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Daftar Rencana Perjalanan (pilih untuk membuka checklist)"
+            android:textColor="@color/deep_charcoal"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ListView
+            android:id="@+id/lvTravelInfo"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_marginTop="8dp"
+            android:divider="@color/gray"
+            android:dividerHeight="1dp" />
+
+    </LinearLayout>
+</ScrollView>

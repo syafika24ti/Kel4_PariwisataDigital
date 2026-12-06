@@ -8,7 +8,9 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.kel4_pariwisatadigital.databinding.ActivityMainBinding
-
+import android.util.Log
+import android.widget.Toast
+import com.example.kel4_pariwisatadigital.network.SupabaseConnectionTest
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -19,6 +21,21 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbarMain)
+
+        SupabaseConnectionTest.testConnection(
+            onSuccess = { message ->
+                runOnUiThread {
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                    Log.d("SUPABASE_TEST", message)
+                }
+            },
+            onError = { error ->
+                runOnUiThread {
+                    Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+                    Log.e("SUPABASE_TEST", error)
+                }
+            }
+        )
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
